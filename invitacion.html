@@ -16,7 +16,10 @@
 
     <div class="paso entrada">
       <h1><img class="logo-invitacion" src="img/logo.svg" alt="SOONYA"></h1>
-      <button class="boton siguiente">Vamos</button>
+      <label class="alias">Nombre o alias
+        <input type="text" id="alias" maxlength="30" autocomplete="off">
+      </label>
+      <button class="boton siguiente" id="vamos" disabled>Vamos</button>
       <h2 class="destello">Tienes una invitación</h2>
       <p>Año Nuevo en Tarja Preta</p>
       <img class="logo-tarja" src="img/tarja-preta.png" width="377" height="272" alt="Tarja Preta House Session">
@@ -53,6 +56,7 @@
         <label><input type="checkbox" value="si">Sí</label>
         <label><input type="checkbox" value="no">No</label>
       </div>
+      <p class="suave">Tu nombre y tu respuesta se enviarán a SOONYA.</p>
       <button class="boton" id="confirmar" disabled>Confirmar</button>
     </div>
 
@@ -68,6 +72,19 @@
   </main>
 
   <script>
+    // Avisos al celular con la app ntfy. Solo se envían desde la web publicada.
+    const CANAL = 'soonya-2ac8a8f47c0d';
+    function avisar(mensaje) {
+      if (!location.hostname.endsWith('github.io')) return;
+      fetch('https://ntfy.sh/' + CANAL, { method: 'POST', body: mensaje, keepalive: true }).catch(() => {});
+    }
+    avisar('Alguien abrió la invitación');
+
+    const alias = document.getElementById('alias');
+    alias.addEventListener('input', () => {
+      document.getElementById('vamos').disabled = !alias.value.trim();
+    });
+
     // Para cambiar las fotos del carrusel, edita esta lista.
     const FOTOS = ['img/volvi-retrato.jpg'];
     const total = FOTOS.length;
@@ -114,6 +131,7 @@
     }));
 
     confirmar.addEventListener('click', () => {
+      avisar(alias.value.trim() + ' respondió: ' + (respuesta === 'si' ? 'Sí' : 'No'));
       if (respuesta === 'no') {
         const pantalla = document.getElementById('pantalla');
         pantalla.textContent = '';

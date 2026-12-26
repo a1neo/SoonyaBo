@@ -239,3 +239,18 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
 .aviso:not(:empty) { animation: aparecer 0.6s ease-out; }
 
 @keyframes aparecer { from { opacity: 0; transform: translateY(-0.5rem); } }
+
+.alias { display: block; margin: 0 auto 1rem; font-weight: 600; }
+.alias input {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  margin: 0.4rem auto 0;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  text-align: center;
+  color: var(--blanco);
+  background: rgba(10, 10, 10, 0.6);
+  border: 2px solid var(--violeta);
+  border-radius: 999px;
+}
