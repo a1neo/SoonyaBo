@@ -31,23 +31,27 @@
 
     <div class="paso" hidden>
       <h2>Cronograma</h2>
-      <p class="suave">Borrador: horarios por confirmar</p>
+      <p class="suave">31 de diciembre al 1 de enero · Solo mayores de 18 años</p>
       <ol class="cronograma">
-        <li><strong>20:00</strong> Encuentro y preparación</li>
-        <li><strong>22:00</strong> Salida hacia Tarja Preta</li>
-        <li><strong>23:00</strong> Ingreso y fotos</li>
-        <li><strong>00:00</strong> Brindis de Año Nuevo</li>
-        <li><strong>01:00</strong> Show y contenido</li>
-        <li><strong>03:00</strong> Cierre</li>
+        <li><strong>21:00 – 22:00 · Encuentro</strong> Punto de reunión, vestuario y maquillaje <em>Sujeto a cambios</em></li>
+        <li><strong>22:00 – 22:30 · Traslado</strong> Salida hacia Tarja Preta <em>Sujeto a cambios</em></li>
+        <li><strong>22:30 – 23:30 · Llegada</strong> Ingreso, fotos y videos con la marca <em>Sujeto a cambios</em></li>
+        <li><strong>23:30 – 00:00 · Previa</strong> Reunirse, preparar el brindis y la toma del conteo <em>Sujeto a cambios</em></li>
+        <li><strong>00:00 – 00:30 · Año Nuevo</strong> Conteo, brindis y saludo para redes <em>Sujeto a cambios</em></li>
+        <li><strong>00:30 – 02:00 · Momento principal</strong> Presencia de SOONYA, fotos con el público y promoción <em>Sujeto a cambios</em></li>
+        <li><strong>02:00 – 03:00 · Descanso</strong> Hidratación, comida y retoque <em>Sujeto a cambios</em></li>
+        <li><strong>03:00 – 04:30 · Segunda ronda</strong> Baile, contenido espontáneo y contactos <em>Sujeto a cambios</em></li>
+        <li><strong>04:30 – 05:00 · Cierre</strong> Foto final y regreso seguro de las tres personas <em>Sujeto a cambios</em></li>
       </ol>
       <button class="boton siguiente">Siguiente</button>
     </div>
 
     <div class="paso" hidden>
-      <h2>¿Confirmas tu participación?</h2>
+      <h2>Confirmación final</h2>
+      <p>¿Confirmas que has leído el cronograma completo, comprendes las condiciones de la invitación y estás de acuerdo con participar en el plan propuesto?</p>
       <div class="casillas">
-        <label><input type="checkbox" id="si">Sí</label>
-        <label><input type="checkbox" id="no">No</label>
+        <label><input type="checkbox" value="si">Sí, confirmo mi interés y acuerdo con todas las condiciones.</label>
+        <label><input type="checkbox" value="no">No, prefiero no participar en esta ocasión.</label>
       </div>
       <button class="boton" id="confirmar" disabled>Confirmar</button>
     </div>
@@ -99,19 +103,18 @@
       }
     });
 
-    const si = document.getElementById('si');
-    const no = document.getElementById('no');
+    const casillas = document.querySelectorAll('.casillas input');
     const confirmar = document.getElementById('confirmar');
+    let respuesta = '';
 
-    function marcar(elegida, otra) {
-      if (elegida.checked) otra.checked = false;
-      confirmar.disabled = !si.checked && !no.checked;
-    }
-    si.addEventListener('change', () => marcar(si, no));
-    no.addEventListener('change', () => marcar(no, si));
+    casillas.forEach(c => c.addEventListener('change', () => {
+      casillas.forEach(otra => { if (otra !== c) otra.checked = false; });
+      respuesta = c.checked ? c.value : '';
+      confirmar.disabled = !respuesta;
+    }));
 
     confirmar.addEventListener('click', () => {
-      if (no.checked) {
+      if (respuesta === 'no') {
         document.getElementById('pantalla').remove();
         location.replace('about:blank');
         return;

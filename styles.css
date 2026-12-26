@@ -148,15 +148,13 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
 .cronograma li { border-left: 2px solid var(--violeta); padding: 0 0 1rem 1rem; }
 .cronograma strong { display: block; color: var(--rojo); }
 
-.casillas { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.casillas { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; text-align: left; }
 
 .casillas label {
-  flex: 1;
   border: 2px solid var(--violeta);
   border-radius: 12px;
   padding: 1rem;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -179,3 +177,5 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
   html { scroll-behavior: auto; }
   .confeti { display: none; }
 }
+
+.cronograma em { display: block; font-size: 0.8rem; color: #aaa; }
