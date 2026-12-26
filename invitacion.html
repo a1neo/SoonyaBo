@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Invitación · SOONYA</title>
+  <meta property="og:title" content="Tienes una invitación de SOONYA">
+  <meta property="og:description" content="Año Nuevo en Tarja Preta. Ábrela y confirma.">
+  <meta property="og:image" content="https://a1neo.github.io/SoonyaBo/img/retrato-neon.webp">
+  <link rel="icon" type="image/webp" href="img/retrato-neon.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="invitacion" id="pantalla">
+
+    <div class="paso">
+      <h1><img class="logo-invitacion" src="img/logo.svg" alt="SOONYA"></h1>
+      <p class="volvi">Volví.</p>
+      <h2>Tienes una invitación</h2>
+      <p>Año Nuevo en Tarja Preta</p>
+      <button class="boton siguiente">Abrir</button>
+    </div>
+
+    <div class="paso" hidden>
+      <h2>La noche que viene</h2>
+      <img id="visor" class="foto" src="img/volvi-retrato.jpg" alt="Foto 1">
+      <p id="contador">1 / 3</p>
+      <button class="boton" id="otraFoto">Siguiente</button>
+    </div>
+
+    <div class="paso" hidden>
+      <h2>Cronograma</h2>
+      <p class="suave">Borrador: horarios por confirmar</p>
+      <ol class="cronograma">
+        <li><strong>20:00</strong> Encuentro y preparación</li>
+        <li><strong>22:00</strong> Salida hacia Tarja Preta</li>
+        <li><strong>23:00</strong> Ingreso y fotos</li>
+        <li><strong>00:00</strong> Brindis de Año Nuevo</li>
+        <li><strong>01:00</strong> Show y contenido</li>
+        <li><strong>03:00</strong> Cierre</li>
+      </ol>
+      <button class="boton siguiente">Siguiente</button>
+    </div>
+
+    <div class="paso" hidden>
+      <h2>¿Confirmas tu participación?</h2>
+      <div class="casillas">
+        <label><input type="checkbox" id="si">Sí</label>
+        <label><input type="checkbox" id="no">No</label>
+      </div>
+      <button class="boton" id="confirmar" disabled>Confirmar</button>
+    </div>
+
+    <div class="paso" hidden id="felicidades">
+      <h1>🎉</h1>
+      <h2>¡Felicidades!</h2>
+      <p>Tu participación en el evento de Año Nuevo en Tarja Preta, junto a SOONYA, queda formalmente confirmada.</p>
+      <p>Para que SOONYA se entere, envía tu confirmación al grupo:</p>
+      <a class="boton" target="_blank" rel="noopener"
+        href="https://wa.me/?text=S%C3%AD%2C%20confirmo%20mi%20participaci%C3%B3n%20en%20A%C3%B1o%20Nuevo%20en%20Tarja%20Preta%20con%20SOONYA.">Enviar por WhatsApp</a>
+    </div>
+
+  </main>
+
+  <script>
+    // Para cambiar las fotos del carrusel, edita esta lista.
+    const FOTOS = ['img/volvi-retrato.jpg', 'img/volvi-escudo.webp', 'img/retrato-neon.webp'];
+    const total = FOTOS.length;
+    let foto = 0;
+
+    const pasos = document.querySelectorAll('.paso');
+    let actual = 0;
+
+    function avanzar() {
+      pasos[actual].hidden = true;
+      actual += 1;
+      pasos[actual].hidden = false;
+    }
+
+    function mostrarFoto() {
+      const visor = document.getElementById('visor');
+      visor.src = FOTOS[foto];
+      visor.alt = 'Foto ' + (foto + 1);
+      document.getElementById('contador').textContent = (foto + 1) + ' / ' + total;
+    }
+    mostrarFoto();
+
+    document.querySelectorAll('.siguiente').forEach(b => b.addEventListener('click', avanzar));
+
+    document.getElementById('otraFoto').addEventListener('click', () => {
+      if (foto < total - 1) {
+        foto += 1;
+        mostrarFoto();
+      } else {
+        avanzar();
+      }
+    });
+
+    const si = document.getElementById('si');
+    const no = document.getElementById('no');
+    const confirmar = document.getElementById('confirmar');
+
+    function marcar(elegida, otra) {
+      if (elegida.checked) otra.checked = false;
+      confirmar.disabled = !si.checked && !no.checked;
+    }
+    si.addEventListener('change', () => marcar(si, no));
+    no.addEventListener('change', () => marcar(no, si));
+
+    confirmar.addEventListener('click', () => {
+      if (no.checked) {
+        document.getElementById('pantalla').remove();
+        location.replace('about:blank');
+        return;
+      }
+      avanzar();
+      const colores = ['#FF0A2D', '#7A00FF', '#FFFFFF'];
+      for (let i = 0; i < 90; i++) {
+        const c = document.createElement('span');
+        c.className = 'confeti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colores[i % colores.length];
+        c.style.animationDelay = Math.random() * 1.5 + 's';
+        c.addEventListener('animationend', () => c.remove());
+        document.body.appendChild(c);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -3,30 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi nueva web</title>
-  <meta name="description" content="Página en construcción.">
+  <title>SOONYA · Arte y noche en Santa Cruz</title>
+  <meta name="description" content="SOONYA: vida de artista, noche, novedades y promociones desde Santa Cruz, Bolivia.">
+  <meta property="og:title" content="SOONYA · Santa Cruz de la Sierra">
+  <meta property="og:image" content="https://a1neo.github.io/SoonyaBo/img/banner.png">
+  <link rel="icon" type="image/webp" href="img/retrato-neon.webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Mi nueva web</h1>
-    <p>Muy pronto habrá más contenido aquí.</p>
+  <nav>
+    <a class="marca" href="#inicio"><img src="img/logo.svg" alt="SOONYA"></a>
+    <a href="#sobre">Sobre mí</a>
+    <a href="#novedades">Novedades</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#productos">Productos</a>
+    <a href="#invitacion">Invitación</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <header id="inicio" class="portada">
+    <h1><img class="banner" src="img/banner.png" width="1640" height="720" alt="SOONYA, Santa Cruz de la Sierra"></h1>
+    <p class="volvi">Volví.</p>
+    <p><a id="correo" class="firma" href="#contacto">Soonya BO</a></p>
+    <p class="frase">Arte que despierta cuando cae la noche.</p>
+    <a class="boton" href="#novedades">Ver novedades</a>
   </header>
 
   <main>
-    <section>
-      <h2>Sobre este sitio</h2>
-      <p>Esta es la primera versión, publicada con GitHub Pages.</p>
+    <section id="sobre">
+      <h2>Sobre mí</h2>
+      <img class="retrato" src="img/retrato-neon.webp" width="1080" height="1080" alt="Retrato de SOONYA con auriculares">
+      <p>SOONYA es mi vida de artista contada desde la noche. Aquí comparto lo que hago, a dónde voy y lo que viene.</p>
+      <p>Un espacio para la gente nocturna, abierto a todo público.</p>
     </section>
 
-    <section>
+    <section id="novedades">
+      <h2>Novedades y promociones</h2>
+      <p>Año Nuevo en Tarja Preta. Muy pronto, más detalles y promociones.</p>
+      <div class="afiches">
+        <img src="img/volvi-retrato.jpg" width="1600" height="2000" loading="lazy" alt="Afiche Volví con retrato de SOONYA">
+        <img src="img/volvi-escudo.webp" width="1080" height="1350" loading="lazy" alt="Afiche Volví con el escudo de Santa Cruz">
+      </div>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <ul class="tarjetas">
+        <li><h3>Presencia en eventos</h3><p>SOONYA en tu fiesta o local.</p></li>
+        <li><h3>Colaboraciones</h3><p>Proyectos con artistas, modelos y marcas.</p></li>
+        <li><h3>Promoción</h3><p>Difusión de eventos y novedades nocturnas.</p></li>
+      </ul>
+    </section>
+
+    <section id="productos">
+      <h2>Productos</h2>
+      <p class="pronto">Próximamente</p>
+    </section>
+
+    <section id="invitacion">
+      <h2>Invitación</h2>
+      <p>¿Recibiste una invitación? Ábrela y confirma tu participación.</p>
+      <a class="boton" href="invitacion.html">Abrir invitación</a>
+    </section>
+
+    <section id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Quién puede participar?</summary>
+        <p>El contenido es para todo público. Cada evento puede tener sus propias condiciones de ingreso.</p>
+      </details>
+      <details>
+        <summary>¿Cómo me comunico?</summary>
+        <p>Por llamada telefónica o por correo, tocando «Soonya BO» en la portada.</p>
+      </details>
+      <details>
+        <summary>¿Dónde están?</summary>
+        <p>En Equipetrol, Santa Cruz de la Sierra.</p>
+      </details>
+    </section>
+
+    <section id="contacto">
       <h2>Contacto</h2>
-      <p>Información de contacto próximamente.</p>
+      <p>Teléfono (solo llamadas): <a href="tel:+59168824657">68824657</a></p>
+      <p>Facebook: <span class="suave">enlace próximamente</span></p>
+      <p>WhatsApp: <span class="suave">próximamente</span></p>
+      <p>Equipetrol, Santa Cruz de la Sierra, Bolivia</p>
+      <iframe class="mapa" title="Mapa de Equipetrol, Santa Cruz" loading="lazy"
+        src="https://www.google.com/maps?q=Equipetrol,+Santa+Cruz+de+la+Sierra,+Bolivia&amp;output=embed"></iframe>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Mi nueva web</p>
+    <p>&copy; 2026 SOONYA</p>
   </footer>
+
+  <script>
+    // El correo se arma aquí para que no aparezca escrito de corrido en la página.
+    const correo = ['neoneocorp', 'gmail.com'].join(String.fromCharCode(64));
+    const enlace = document.getElementById('correo');
+    enlace.href = 'mailto:' + correo;
+  </script>
 </body>
 </html>
