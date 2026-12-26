@@ -61,8 +61,8 @@
       <h2>¡Felicidades!</h2>
       <p>Tu participación en el evento de Año Nuevo en Tarja Preta, junto a SOONYA, queda formalmente confirmada.</p>
       <p>Para que SOONYA se entere, envía tu confirmación al grupo:</p>
-      <a class="boton" target="_blank" rel="noopener"
-        href="https://wa.me/?text=S%C3%AD%2C%20confirmo%20mi%20participaci%C3%B3n%20en%20A%C3%B1o%20Nuevo%20en%20Tarja%20Preta%20con%20SOONYA.">Enviar por WhatsApp</a>
+      <button type="button" class="boton" id="enviar">Enviar por WhatsApp</button>
+      <p id="aviso" class="aviso" role="status"></p>
     </div>
 
   </main>
@@ -130,6 +130,16 @@
         c.addEventListener('animationend', () => c.remove());
         document.body.appendChild(c);
       }
+    });
+
+    const enviar = document.getElementById('enviar');
+    enviar.addEventListener('click', () => {
+      enviar.classList.add('cargando');
+      enviar.disabled = true;
+      enviar.setAttribute('aria-label', 'Cargando');
+      setTimeout(() => {
+        document.getElementById('aviso').textContent = 'Abre tu WhatsApp y confirma en el grupo';
+      }, 10000);
     });
   </script>
 </body>
