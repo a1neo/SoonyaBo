@@ -56,7 +56,7 @@
         <label><input type="checkbox" value="si">Sí</label>
         <label><input type="checkbox" value="no">No</label>
       </div>
-      <p class="suave">Tu nombre y tu respuesta se enviarán a SOONYA.</p>
+      <p class="suave" id="nota" hidden>Tu nombre y tu respuesta se enviarán a SOONYA.</p>
       <button class="boton" id="confirmar" disabled>Confirmar</button>
     </div>
 
@@ -72,13 +72,19 @@
   </main>
 
   <script>
-    // Avisos al celular con la app ntfy. Solo se envían desde la web publicada.
-    const CANAL = 'soonya-2ac8a8f47c0d';
+    // Avisos por correo: pega aquí el enlace del formulario de Formspree. Vacío = no se envía nada.
+    const FORMULARIO = '';
     function avisar(mensaje) {
-      if (!location.hostname.endsWith('github.io')) return;
-      fetch('https://ntfy.sh/' + CANAL, { method: 'POST', body: mensaje, keepalive: true }).catch(() => {});
+      if (!FORMULARIO || !location.hostname.endsWith('github.io')) return;
+      fetch(FORMULARIO, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mensaje: mensaje }),
+        keepalive: true
+      }).catch(() => {});
     }
     avisar('Alguien abrió la invitación');
+    document.getElementById('nota').hidden = !FORMULARIO;
 
     const alias = document.getElementById('alias');
     alias.addEventListener('input', () => {
