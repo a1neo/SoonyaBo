@@ -73,7 +73,7 @@
 
   <script>
     // Avisos por correo: pega aquí el enlace del formulario de Formspree. Vacío = no se envía nada.
-    const FORMULARIO = '';
+    const FORMULARIO = 'https://formspree.io/f/xpprkjpr';
     function avisar(mensaje) {
       if (!FORMULARIO || !location.hostname.endsWith('github.io')) return;
       fetch(FORMULARIO, {
