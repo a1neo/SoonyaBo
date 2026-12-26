@@ -25,7 +25,7 @@
     <div class="paso" hidden>
       <h2>La noche que viene</h2>
       <img id="visor" class="foto" src="img/volvi-retrato.jpg" alt="Foto 1">
-      <p id="contador">1 / 3</p>
+      <p id="contador" hidden></p>
       <button class="boton" id="otraFoto">Siguiente</button>
     </div>
 
@@ -65,7 +65,7 @@
 
   <script>
     // Para cambiar las fotos del carrusel, edita esta lista.
-    const FOTOS = ['img/volvi-retrato.jpg', 'img/volvi-escudo.webp', 'img/retrato-neon.webp'];
+    const FOTOS = ['img/volvi-retrato.jpg'];
     const total = FOTOS.length;
     let foto = 0;
 
@@ -82,7 +82,9 @@
       const visor = document.getElementById('visor');
       visor.src = FOTOS[foto];
       visor.alt = 'Foto ' + (foto + 1);
-      document.getElementById('contador').textContent = (foto + 1) + ' / ' + total;
+      const contador = document.getElementById('contador');
+      contador.textContent = (foto + 1) + ' / ' + total;
+      contador.hidden = total < 2;
     }
     mostrarFoto();
 
