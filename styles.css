@@ -179,3 +179,32 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
 }
 
 .cronograma em { display: block; font-size: 0.8rem; color: #aaa; }
+
+/* Portada de la invitación */
+.invitacion { max-width: none; }
+
+.entrada { position: relative; isolation: isolate; }
+
+.entrada::before {
+  content: "";
+  position: absolute;
+  inset: -6rem -2rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(180, 120, 255, 0.28), transparent);
+  pointer-events: none;
+}
+
+.paso .destello {
+  font-size: 1.9rem;
+  margin: 1.5rem 0 1rem;
+  animation: pulso 1.8s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 6px rgba(122, 0, 255, 0.6); }
+  50% { transform: scale(1.05); text-shadow: 0 0 10px #fff, 0 0 24px var(--violeta), 0 0 44px var(--violeta); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paso .destello { animation: none; text-shadow: 0 0 16px var(--violeta); }
+}
