@@ -115,8 +115,13 @@
 
     confirmar.addEventListener('click', () => {
       if (respuesta === 'no') {
-        document.getElementById('pantalla').remove();
-        location.replace('about:blank');
+        const pantalla = document.getElementById('pantalla');
+        pantalla.textContent = '';
+        window.close();
+        // Algunos celulares no permiten que una página cierre su pestaña.
+        setTimeout(() => {
+          pantalla.textContent = 'Invitación cerrada. Ya puedes cerrar esta pestaña.';
+        }, 500);
         return;
       }
       avanzar();
