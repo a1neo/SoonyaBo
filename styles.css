@@ -259,3 +259,16 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
 /* Símbolo de marca */
 footer img { display: block; width: 2.5rem; height: auto; margin: 0 auto 0.75rem; }
 .afiches + .afiches { margin-top: 1.5rem; }
+
+/* Letra de la invitación, como la de "VOLVÍ" */
+.invitacion {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+.invitacion h2 { letter-spacing: 0.08em; font-weight: 600; }
+.invitacion .boton { letter-spacing: 0.08em; font-weight: 700; }
+.invitacion strong { font-weight: 700; }
+.invitacion .cronograma em, .invitacion .suave { font-size: 1rem; }
