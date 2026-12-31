@@ -24,6 +24,7 @@
         <input type="text" id="alias" maxlength="30" autocomplete="off">
       </label>
       <button class="boton siguiente" id="vamos" disabled>Vamos</button>
+      <iframe class="musica" title="Stars, de FEZZO y Faiolli, en Spotify" src="https://open.spotify.com/embed/track/1Cmfpj7qboi6RJ33fphe0v?utm_source=generator&theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       <div class="marcas">
         <div class="pista">
           <img src="img/tarja-preta.png" alt="Tarja Preta House Session"><img src="img/socio-fabrika.png" alt="Fabrika"><img src="img/socio-er.png" alt="ER"><img src="img/socio-eternity.png" alt="Eternity"><img src="img/socio-beyond.png" alt="Beyond">
@@ -82,7 +83,6 @@
       </div>
     </div>
 
-    <iframe class="musica" title="Stars, de FEZZO y Faiolli, en Spotify" src="https://open.spotify.com/embed/track/1Cmfpj7qboi6RJ33fphe0v?utm_source=generator&theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   </main>
 
   <script>
@@ -114,7 +114,9 @@
     let actual = 0;
 
     function avanzar() {
-      pasos[actual].hidden = true;
+      // La portada no se oculta del todo para que la canción siga sonando.
+      if (actual === 0) pasos[0].classList.add('fuera');
+      else pasos[actual].hidden = true;
       actual += 1;
       pasos[actual].hidden = false;
     }
