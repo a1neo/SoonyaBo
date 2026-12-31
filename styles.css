@@ -296,3 +296,13 @@ footer img { display: block; width: 2.5rem; height: auto; margin: 0 auto 0.75rem
   .pista { width: auto; flex-wrap: wrap; justify-content: center; animation: none; }
   .pista img[aria-hidden] { display: none; }
 }
+/* Jerarquía de la portada de la invitación */
+.entrada h1 { margin-bottom: 2rem; }
+.entrada .logo-invitacion { max-width: 20rem; margin: 0 auto; }
+.paso.entrada .destello { margin: 0 0 0.25rem; }
+.paso.entrada p { margin-bottom: 2rem; }
+.entrada .alias { margin-bottom: 1rem; }
+.entrada .boton { min-width: 16rem; }
+.entrada .marcas { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.pista img { width: 6rem; }
+.pista img[src$="tarja-preta.png"] { width: 4.5rem; }
