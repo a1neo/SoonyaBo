@@ -154,13 +154,15 @@
 
     // Canción: arranca al tocar "Vamos", se repite y se apaga al responder Sí o No.
     let reproductor = null;
+    let estado = null;
     window.onSpotifyIframeApiReady = api => {
       api.createController(document.getElementById('spotify'),
-        { uri: 'spotify:track:1Cmfpj7qboi6RJ33fphe0v', width: '100%', height: 352, theme: 'dark' },
+        { uri: 'spotify:track:1Cmfpj7qboi6RJ33fphe0v', width: '100%', height: 80, theme: 'dark' },
         control => {
           reproductor = control;
           let alFinal = false;
           control.addListener('playback_update', e => {
+            estado = e.data;
             const fin = e.data.duration > 0 && e.data.position >= e.data.duration - 700;
             if (fin && !alFinal) control.play();
             alFinal = fin;
@@ -168,7 +170,10 @@
         });
     };
     document.getElementById('vamos').addEventListener('click', () => {
-      if (reproductor) reproductor.play();
+      // Si ya suena, no se toca: volver a dar play la reiniciaba.
+      if (!reproductor) return;
+      if (!estado || estado.position === 0) reproductor.play();
+      else if (estado.isPaused) reproductor.resume();
     });
     function apagarMusica() {
       if (reproductor) reproductor.destroy();
