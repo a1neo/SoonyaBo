@@ -161,20 +161,26 @@
         control => {
           reproductor = control;
           let alFinal = false;
+          control.addListener('ready', sonar);
           control.addListener('playback_update', e => {
             estado = e.data;
+            if (!e.data.isPaused && e.data.position > 0) haSonado = true;
             const fin = e.data.duration > 0 && e.data.position >= e.data.duration - 700;
             if (fin && !alFinal) control.play();
             alFinal = fin;
           });
         });
     };
-    document.getElementById('vamos').addEventListener('click', () => {
-      // Si ya suena, no se toca: volver a dar play la reiniciaba.
-      if (!reproductor) return;
+    // Arranca al abrir si el navegador lo permite; si no, en el primer toque.
+    // Cuando ya sonó no se vuelve a tocar, así no se reinicia al avanzar.
+    let haSonado = false;
+    function sonar() {
+      if (!reproductor || haSonado) return;
       if (!estado || estado.position === 0) reproductor.play();
       else if (estado.isPaused) reproductor.resume();
-    });
+    }
+    document.addEventListener('click', sonar);
+    document.addEventListener('keydown', sonar);
     function apagarMusica() {
       if (reproductor) reproductor.destroy();
       reproductor = null;
