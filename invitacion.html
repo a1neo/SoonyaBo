@@ -24,7 +24,7 @@
         <input type="text" id="alias" maxlength="30" autocomplete="off">
       </label>
       <button class="boton siguiente" id="vamos" disabled>Vamos</button>
-      <iframe class="musica" title="Stars, de FEZZO y Faiolli, en Spotify" src="https://open.spotify.com/embed/track/1Cmfpj7qboi6RJ33fphe0v?utm_source=generator&theme=0" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="musica"><div id="spotify"></div></div>
       <div class="marcas">
         <div class="pista">
           <img src="img/tarja-preta.png" alt="Tarja Preta House Session"><img src="img/socio-fabrika.png" alt="Fabrika"><img src="img/socio-er.png" alt="ER"><img src="img/socio-eternity.png" alt="Eternity"><img src="img/socio-beyond.png" alt="Beyond">
@@ -89,7 +89,7 @@
     // Avisos por correo: pega aquí el enlace del formulario de Formspree. Vacío = no se envía nada.
     const FORMULARIO = 'https://formspree.io/f/xpprkjpr';
     function avisar(mensaje) {
-      if (!FORMULARIO || !location.hostname.endsWith('github.io')) return;
+      if (!FORMULARIO || !location.hostname.endsWith('github.io') || location.search === '?prueba') return;
       fetch(FORMULARIO, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
@@ -152,7 +152,32 @@
       confirmar.disabled = !respuesta;
     }));
 
+    // Canción: arranca al tocar "Vamos", se repite y se apaga al responder Sí o No.
+    let reproductor = null;
+    window.onSpotifyIframeApiReady = api => {
+      api.createController(document.getElementById('spotify'),
+        { uri: 'spotify:track:1Cmfpj7qboi6RJ33fphe0v', width: '100%', height: 80, theme: 'dark' },
+        control => {
+          reproductor = control;
+          let alFinal = false;
+          control.addListener('playback_update', e => {
+            const fin = e.data.duration > 0 && e.data.position >= e.data.duration - 700;
+            if (fin && !alFinal) control.play();
+            alFinal = fin;
+          });
+        });
+    };
+    document.getElementById('vamos').addEventListener('click', () => {
+      if (reproductor) reproductor.play();
+    });
+    function apagarMusica() {
+      if (reproductor) reproductor.destroy();
+      reproductor = null;
+      const caja = document.querySelector('.musica');
+      if (caja) caja.remove();
+    }
     confirmar.addEventListener('click', () => {
+      apagarMusica();
       avisar(alias.value.trim() + ' respondió: ' + (respuesta === 'si' ? 'Sí' : 'No'));
       if (respuesta === 'no') {
         const pantalla = document.getElementById('pantalla');
@@ -187,5 +212,6 @@
       }, 10000);
     });
   </script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>

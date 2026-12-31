@@ -324,3 +324,5 @@ footer img { display: block; width: 2.5rem; height: auto; margin: 0 auto 0.75rem
 /* La canción: en la portada bajo el botón; después, al pie */
 .entrada:not(.fuera) .musica { position: static; transform: none; display: block; width: 100%; max-width: 24rem; margin: 1.5rem auto 0; }
 .entrada.fuera > :not(.musica), .entrada.fuera::before { display: none; }
+
+.musica iframe { display: block; border-radius: 12px; }
