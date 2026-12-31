@@ -1,8 +1,9 @@
 :root {
-  --negro: #0a0a0a;
-  --rojo: #ff0a2d;
+  --negro: #0f0712;
+  --rojo: #ee3a3b;
   --blanco: #ffffff;
-  --violeta: #7a00ff;
+  --violeta: #8a35b8;
+  --ciruela: #3d1046;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,7 +41,7 @@ nav .marca img { display: block; width: 7rem; margin-top: 0.2rem; }
 .portada {
   text-align: center;
   padding: 0 1rem 3rem;
-  background: linear-gradient(#14082e, var(--negro));
+  background: linear-gradient(var(--ciruela), var(--negro));
 }
 
 .banner { display: block; width: calc(100% + 2rem); max-width: 72rem; height: auto; margin: 0 -1rem 1rem; }
@@ -54,7 +55,7 @@ nav .marca img { display: block; width: 7rem; margin-top: 0.2rem; }
   height: auto;
   margin: 0 auto 1.5rem;
   border-radius: 50%;
-  box-shadow: 0 0 30px rgba(122, 0, 255, 0.6);
+  box-shadow: 0 0 30px rgba(138, 53, 184, 0.7);
 }
 
 .afiches { max-width: 22rem; margin: 1rem auto 0; }
@@ -70,13 +71,13 @@ nav .marca img { display: block; width: 7rem; margin-top: 0.2rem; }
   font: inherit;
   font-weight: 700;
   color: var(--blanco);
-  background: var(--violeta);
+  background: var(--rojo);
   border: 0;
   border-radius: 999px;
   padding: 0.75rem 1.75rem;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(122, 0, 255, 0.7);
+  box-shadow: 0 0 18px rgba(238, 58, 59, 0.55);
 }
 
 .boton:disabled { opacity: 0.4; cursor: default; box-shadow: none; }
@@ -127,7 +128,7 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: radial-gradient(circle at 50% 20%, rgba(122, 0, 255, 0.3), var(--negro) 65%);
+  background: radial-gradient(circle at 50% 20%, rgba(96, 26, 108, 0.75), var(--negro) 65%);
 }
 
 .paso { width: 100%; max-width: 26rem; text-align: center; }
@@ -141,7 +142,7 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
   border: 1px solid var(--violeta);
   border-radius: 16px;
   margin-bottom: 1rem;
-  background: #0d0716;
+  background: var(--negro);
 }
 
 .cronograma { list-style: none; text-align: left; margin-bottom: 1.5rem; }
@@ -190,7 +191,7 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
   position: absolute;
   inset: -6rem -2rem;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(180, 120, 255, 0.28), transparent);
+  background: radial-gradient(closest-side, rgba(238, 58, 59, 0.2), transparent);
   pointer-events: none;
 }
 
@@ -201,7 +202,7 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
 }
 
 @keyframes pulso {
-  0%, 100% { transform: scale(1); text-shadow: 0 0 6px rgba(122, 0, 255, 0.6); }
+  0%, 100% { transform: scale(1); text-shadow: 0 0 6px rgba(138, 53, 184, 0.7); }
   50% { transform: scale(1.05); text-shadow: 0 0 10px #fff, 0 0 24px var(--violeta), 0 0 44px var(--violeta); }
 }
 
@@ -250,7 +251,11 @@ footer { text-align: center; padding: 1.5rem; color: #aaa; font-size: 0.875rem; 
   font: inherit;
   text-align: center;
   color: var(--blanco);
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(15, 7, 18, 0.6);
   border: 2px solid var(--violeta);
   border-radius: 999px;
 }
+
+/* Símbolo de marca */
+footer img { display: block; width: 2.5rem; height: auto; margin: 0 auto 0.75rem; }
+.afiches + .afiches { margin-top: 1.5rem; }
