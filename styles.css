@@ -280,8 +280,19 @@ footer img { display: block; width: 2.5rem; height: auto; margin: 0 auto 0.75rem
 .invitacion strong { font-weight: 700; }
 .invitacion .cronograma em, .invitacion .suave { font-size: 1rem; }
 
-/* Barra de logos al final de la invitación */
-.marcas { display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 2rem; }
-.marcas img { flex: 1; min-width: 0; max-width: 5.5rem; height: auto; mix-blend-mode: screen; }
-.marcas img[alt="Eternity"] { filter: contrast(1.6) brightness(0.95); transform: scale(1.3); }
-.marcas .clara { filter: invert(1) hue-rotate(180deg); transform: scale(1.15); }
+/* Carrusel de logos */
+.marcas {
+  overflow: hidden;
+  margin-top: 2rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.pista { display: flex; align-items: center; width: max-content; animation: desfile 16s linear infinite; }
+.pista img { flex: none; width: 7rem; height: auto; margin-right: 1.5rem; }
+@keyframes desfile { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marcas { -webkit-mask-image: none; mask-image: none; }
+  .pista { width: auto; flex-wrap: wrap; justify-content: center; animation: none; }
+  .pista img[aria-hidden] { display: none; }
+}
